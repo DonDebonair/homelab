@@ -346,7 +346,7 @@ apps = [
     ComposeApp(
         name="forgejo-runner",
         image="code.forgejo.org/forgejo/runner",
-        version="13.2.1",
+        version="13.3.0",
         volumes=[
             # Runner cache/state. External so `down -v` can't wipe it.
             NamedVolume(name="forgejo-runner-data", mount_path="/data", external=True),
