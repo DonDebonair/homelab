@@ -435,7 +435,7 @@ apps = [
             # them. Redis holds appendonly coordination state (also external). Actual blob
             # data lives in Garage, not here. All three are hand-mounted per-service in the
             # template; listed here so vol.top_level_volumes() declares them.
-            NamedVolume(name="any-sync-mongo-data", mount_path="/data", external=True),
+            NamedVolume(name="any-sync-mongo-data", mount_path="/data/db", external=True),
             NamedVolume(name="any-sync-redis-data", mount_path="/data", external=True),
             NamedVolume(name="any-sync-data", mount_path="/data", external=True),
         ],

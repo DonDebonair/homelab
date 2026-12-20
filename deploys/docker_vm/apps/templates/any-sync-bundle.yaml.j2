@@ -11,7 +11,9 @@ services:
     networks:
       - any-sync
     volumes:
-      - any-sync-mongo-data:/data
+      # Must be /data/db, not /data: the image declares /data/db as its own VOLUME, so a mount
+      # on the parent is shadowed and the database lands in an anonymous volume instead.
+      - any-sync-mongo-data:/data/db
     # any-sync requires a MongoDB replica set. This healthcheck doubles as one-time init:
     # it idempotently rs.initiate()s rs0 (the member host must match how the bundle's
     # MONGO_URI reaches it -- the compose-scoped name `mongo`), then reports healthy.
