@@ -426,7 +426,7 @@ apps = [
         image="ghcr.io/grishy/any-sync-bundle",
         # `-minimal` variant: external MongoDB/Redis (the sidecars in the template below)
         # rather than the AIO image's embedded ones. Blob storage is our Garage.
-        version="1.4.3-2026-04-21-minimal",
+        version="1.7.1-2026-12-11-minimal",
         # No domain: the any-sync protocol is raw TCP 33010 (DRPC) + UDP 33020 (QUIC), not
         # HTTP, so it isn't proxied by Caddy -- the ports are published on the host instead.
         volumes=[
