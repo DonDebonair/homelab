@@ -91,7 +91,7 @@ apps = [
     ComposeApp(
         name="miniflux",
         image="miniflux/miniflux",
-        version="2.3.5",
+        version="2.3.6",
         domain="rss.dv.zone",
     ),
     ComposeApp(
