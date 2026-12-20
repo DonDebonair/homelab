@@ -11,6 +11,10 @@
    is unset (upstream issue #8752), and Authelia rejects the request without it. It must stay
    in sync with the `affine` client's scopes in deploys/docker_vm/proxies/vars.py.
 
+   `allowPrivateNetwork` is needed because AFFiNE's SSRF guard refuses an issuer that resolves
+   to a private address, as Authelia does here; without it the OIDC provider never registers.
+   It exempts the issuer's origin only.
+
    The default claim mapping (sub / email / name) already matches Authelia's userinfo
    response, so no claim_* overrides are needed.
 
@@ -30,6 +34,7 @@
       "issuer": "https://auth.[[ host.data.domain ]]",
       "clientId": "affine",
       "clientSecret": "[[ affine_oidc_client_secret ]]",
+      "allowPrivateNetwork": true,
       "args": {
         "scope": "openid profile email"
       }
