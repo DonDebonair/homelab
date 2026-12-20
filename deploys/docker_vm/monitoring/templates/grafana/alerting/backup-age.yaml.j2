@@ -33,7 +33,8 @@ groups:
         title: PBS backup too old
         condition: C
         # 30h: the 02:00 job's previous success plus a day, so a missed night alerts at about 08:00.
-        for: 0s
+        # The pending period keeps a Docker restart or VM reboot (no data for a few minutes) from alerting.
+        for: 15m
         # A missing metric means PBS or its exporter is down, which also needs attention.
         noDataState: Alerting
         execErrState: Alerting
