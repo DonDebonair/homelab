@@ -77,6 +77,12 @@
       "matchDatasources": ["docker"],
       "matchPackageNames": ["ghcr.io/grishy/any-sync-bundle"],
       "versioning": "regex:^(?<major>\\d+)\\.(?<minor>\\d+)\\.(?<patch>\\d+)-\\d{4}-\\d{2}-\\d{2}-minimal$"
+    },
+    {
+      "description": "Hold Gotenberg on 8.x: Paperless-ngx (3.6.2, gotenberg-client 1.0.0) still uses the v8 API (the pdfa field, /forms/pdfengines/*), which v9 rejects, so Office documents and emails fail to import. Remove once the Paperless release notes announce Gotenberg 9 support. See paperless-ngx issue 14839.",
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["gotenberg/gotenberg"],
+      "allowedVersions": "<9"
     }
   ],
   "major": {
