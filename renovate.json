@@ -52,6 +52,15 @@
       "versioningTemplate": "regex:^(?<major>\\d+)\\.(?<minor>\\d+)\\.(?<patch>\\d+)-amd64$"
     }
   ],
+  "customDatasources": {
+    "n8n-stable": {
+      "description": "Stable n8n releases only, from GitHub's pre-release flag. Used by the n8n package rule below.",
+      "defaultRegistryUrlTemplate": "https://api.github.com/repos/n8n-io/n8n/releases?per_page=100",
+      "transformTemplates": [
+        "{\"sourceUrl\": \"https://github.com/n8n-io/n8n\", \"releases\": $[prerelease = false and $match(tag_name, /^n8n@\\d/)].{\"version\": $substringAfter(tag_name, \"n8n@\"), \"releaseTimestamp\": published_at}}"
+      ]
+    }
+  },
   "packageRules": [
     {
       "description": "LinuxServer.io images carry a build suffix (e.g. 5.0.4-ls261); keep their PRs grouped and clearly labelled since the upstream-version part is what matters.",
@@ -90,6 +99,13 @@
       "matchPackageNames": ["portainer/portainer-ee", "portainer/agent"],
       "groupName": "portainer",
       "allowedVersions": "<3"
+    },
+    {
+      "description": "n8n publishes betas under plain version tags (3.7.4 was a pre-release while 3.6.8 was stable), so the Docker tags can't tell them apart. Look versions up in the n8n-stable datasource instead, which only lists GitHub releases not marked as pre-release.",
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["docker.n8n.io/n8nio/n8n"],
+      "overrideDatasource": "custom.n8n-stable",
+      "versioning": "semver"
     }
   ],
   "major": {
