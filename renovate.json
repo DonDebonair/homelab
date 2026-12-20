@@ -83,6 +83,13 @@
       "matchDatasources": ["docker"],
       "matchPackageNames": ["gotenberg/gotenberg"],
       "allowedVersions": "<9"
+    },
+    {
+      "description": "Hold Portainer on 2.45 LTS: 3.0 to 3.3 are short-term (STS) releases, each maintained only until the next one. Version numbers don't show STS or LTS, so lift this by hand once 3.4 LTS is out (planned February 2027). 2.45 gets fixes until August 2027. Grouped so the server and the NAS agent stay on the same version.",
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["portainer/portainer-ee", "portainer/agent"],
+      "groupName": "portainer",
+      "allowedVersions": "<3"
     }
   ],
   "major": {
