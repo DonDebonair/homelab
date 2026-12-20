@@ -1,0 +1,22 @@
+{
+  "args": [
+    "grafana/loki-docker-driver:3.7.11-amd64"
+  ],
+  "kwargs": {
+    "alias": "loki"
+  },
+  "facts": {
+    "docker.DockerPlugin": {
+      "object_id=loki": [
+        {
+          "Name": "loki:latest",
+          "Enabled": true,
+          "PluginReference": "docker.io/grafana/loki-docker-driver:3.7.2-amd64"
+        }
+      ]
+    }
+  },
+  "commands": [
+    "docker plugin disable --force loki && { docker plugin upgrade --grant-all-permissions --skip-remote-check loki grafana/loki-docker-driver:3.7.11-amd64 || { docker plugin enable loki ; exit 1; }; } && docker plugin enable loki"
+  ]
+}

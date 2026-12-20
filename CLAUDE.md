@@ -55,7 +55,7 @@ Layered, reusable extensions to pyinfra live at the repo root:
 
 - For compose services, pinning is enforced through the **required `image` and `version` fields on `ComposeApp`** (`deploys/common/docker_compose/models.py`). They have no defaults, so a new app can't be constructed without them. The compose template renders the image as `image: [[ app.image ]]:[[ app.version ]]` — do not hardcode an image/tag in a template.
 - The version literal lives on the `ComposeApp` in the group's `apps.py`, co-located with the app. **Exception:** `caddy_version` stays in `deploys/docker_vm/proxies/vars.py` because the custom-image *build* (`docker.build`) needs the same value; `apps.py` imports it so there's still one source of truth.
-- **Secondary images** (a sidecar like authelia's `redis`, which the single-image `ComposeApp` can't express) and **non-compose images** (`docker.plugin`, `docker.build` base images) are pinned inline where they're declared. Note the loki log-driver plugin uses an **arch-suffixed** tag (`grafana/loki-docker-driver:<ver>-amd64`) because it publishes no multi-arch tag.
+- **Secondary images** (a sidecar like authelia's `redis`, which the single-image `ComposeApp` can't express) and **non-compose images** (the Loki plugin via `operations/docker_plugin.py`, `docker.build` base images) are pinned inline where they're declared. Note the loki log-driver plugin uses an **arch-suffixed** tag (`grafana/loki-docker-driver:<ver>-amd64`) because it publishes no multi-arch tag.
 - To bump a version: change the `version` field (or the inline tag), then redeploy. Look up the current tag on the registry rather than guessing. Automating bumps with Renovate is planned.
 
 ### Testing (pyinfra facts & operations)

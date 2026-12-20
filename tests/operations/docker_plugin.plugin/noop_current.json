@@ -1,0 +1,21 @@
+{
+  "args": [
+    "grafana/loki-docker-driver:3.7.11-amd64"
+  ],
+  "kwargs": {
+    "alias": "loki"
+  },
+  "facts": {
+    "docker.DockerPlugin": {
+      "object_id=loki": [
+        {
+          "Name": "loki:latest",
+          "Enabled": true,
+          "PluginReference": "docker.io/grafana/loki-docker-driver:3.7.11-amd64"
+        }
+      ]
+    }
+  },
+  "commands": [],
+  "noop_description": "Docker plugin 'loki' is already at grafana/loki-docker-driver:3.7.11-amd64."
+}

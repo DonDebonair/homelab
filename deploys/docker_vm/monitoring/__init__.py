@@ -3,10 +3,12 @@ from pathlib import Path
 from pyinfra import host
 from pyinfra.api import deploy
 from pyinfra.operations import files, docker, systemd
+from pyinfra.operations.util import any_changed
 
 from deploys.common.docker_compose import docker_compose
 from deploys.docker_vm.monitoring.monitoring import apps
 from deploys.docker_vm.monitoring import secrets
+from operations import docker_plugin
 
 template_dir = Path(__file__).resolve().parent / "templates"
 
@@ -33,12 +35,10 @@ def setup_loki_log_driver():
     restart flips the default driver. The driver tag is arch-suffixed because
     grafana publishes no multi-arch tag for the plugin (see CLAUDE.md).
     """
-    docker.plugin(
+    log_plugin = docker_plugin.plugin(
         name="Install Loki Docker log driver plugin",
         plugin="grafana/loki-docker-driver:3.7.11-amd64",
         alias="loki",
-        present=True,
-        enabled=True,
     )
     daemon_json = files.template(
         name="Configure Docker daemon default log driver",
@@ -56,11 +56,11 @@ def setup_loki_log_driver():
         _sudo=True,
     )
     # Restarting the daemon restarts every container so they re-attach to the
-    # Loki driver. Only when daemon.json actually changed.
+    # Loki driver. Only when daemon.json or the plugin version actually changed.
     systemd.service(
         name="Restart Docker to apply log driver",
         service="docker",
         restarted=True,
         _sudo=True,
-        _if=daemon_json.did_change,
+        _if=any_changed(daemon_json, log_plugin),
     )

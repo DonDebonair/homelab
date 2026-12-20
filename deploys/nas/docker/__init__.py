@@ -2,13 +2,13 @@ from pathlib import Path
 
 from pyinfra import host
 from pyinfra.api import deploy
-from pyinfra.operations import files, docker
+from pyinfra.operations import files, docker, server
 
 from deploys.common.docker_compose import docker_compose
 from deploys.nas.docker import vars
 from deploys.nas.docker import secrets
 from deploys.nas.docker.apps import apps
-from operations import synology
+from operations import docker_plugin, synology
 
 template_dir = Path(__file__).resolve().parent / "templates"
 
@@ -61,11 +61,10 @@ def docker_setup():
         path=host.data.docker_build_base,
         mode=755
     )
-    docker.plugin(
+    log_plugin = docker_plugin.plugin(
         name="Install Loki plugin",
         plugin="grafana/loki-docker-driver:3.7.11-amd64",
         alias="loki",
-        enabled=True,
     )
     files.template(
         name="Configure Docker daemon default log driver",
@@ -81,6 +80,14 @@ def docker_setup():
             "block_end_string": "%]",
         },
         _sudo=True,
+    )
+    # Containers only re-attach to an upgraded plugin after a daemon restart. Not gated on
+    # dockerd.json: DSM reformats that file, so it shows as changed without a real difference.
+    server.shell(
+        name="Restart Container Manager to apply the Loki plugin",
+        commands=["/usr/syno/bin/synopkg restart ContainerManager"],
+        _sudo=True,
+        _if=log_plugin.did_change,
     )
 
 
