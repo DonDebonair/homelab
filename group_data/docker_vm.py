@@ -70,7 +70,6 @@ extra_proxied_domains = [
     {"domain": "movies.dv.zone",   "port": 8310},
     {"domain": "plex.dv.zone",     "port": 32400},
     {"domain": "indexers.dv.zone", "port": 9696},
-    {"domain": "cmd.dv.zone",      "port": 1337},
     # Secondary Technitium console lives on the NAS macvlan; proxy to it directly
     # (caddy-docker-proxy labels only cover containers on this host). Serves both
     # the console name and the cluster node FQDN -- a proxied entry may carry a
