@@ -1,3 +1,4 @@
+from pyinfra import host
 from pyinfra.api import deploy
 from pyinfra.operations import files
 
@@ -68,9 +69,15 @@ def setup_lxc_containers():
     # One thing still has to happen outside this repo: the game is only reachable
     # over UDP 8211 from the internet, so the router has to forward UDP 8211 to
     # the static address configured below.
+    #
+    # palworld_enabled (group_data/all.py) decides whether the container exists at all. force is
+    # tied to it because `pct destroy` refuses a running container without --force, while force on
+    # a container that should exist would recreate it on every run.
     pve.container(
-        name="Create LXC container for the Palworld dedicated server",
-        vmid=101,
+        name=f"{'Create' if host.data.palworld_enabled else 'Destroy'} LXC container for the Palworld dedicated server",
+        vmid=host.data.palworld_lxc_vmid,
+        present=host.data.palworld_enabled,
+        force=not host.data.palworld_enabled,
         os_template="local:vztmpl/debian-13-standard_13.0-0_amd64.tar.zst",
         hostname="palworld",
         arch=PVEContainerArch.AMD64,

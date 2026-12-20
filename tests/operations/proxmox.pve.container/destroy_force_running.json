@@ -1,0 +1,23 @@
+{
+  "args": [
+    101,
+    ""
+  ],
+  "kwargs": {
+    "present": false,
+    "force": true
+  },
+  "facts": {
+    "pve.PVEContainers": {
+      "101": {
+        "vmid": 101,
+        "status": "running",
+        "lock": null,
+        "name": "palworld"
+      }
+    }
+  },
+  "commands": [
+    "pct destroy 101 --force"
+  ]
+}

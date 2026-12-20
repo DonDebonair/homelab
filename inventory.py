@@ -1,3 +1,4 @@
+from group_data.all import palworld_enabled
 from op_secrets import SecretString
 
 sudo_password_proxmox_ve_daan = SecretString("op://Homelab/Proxmox VE daan/password")
@@ -25,6 +26,7 @@ postgres_lxc = [
     # First time running this, you need to set up SSH keys and allow root login. After that, you can change the user.
     ("192.168.1.41", {"ssh_user": "daan", "_sudo_password": str(sudo_password_postgres_lxc_daan)})
 ]
+# Empty while the server is decommissioned; see palworld_enabled in group_data/all.py.
 palworld_lxc = [
     # Unlike the hosts above, this LXC needs no manual SSH/root prep: `pct create --ssh-public-keys`
     # (deploys/proxmox_host/lxcs) seeds root's authorized_keys, and root has no password at all.
@@ -41,7 +43,7 @@ palworld_lxc = [
     # no, closing the door pass 1 came in through; `pct enter 101` on the PVE host stays as the
     # out-of-band way back in.
     ("192.168.1.42", {"ssh_user": "daan", "_sudo_password": str(sudo_password_palworld_lxc_daan)})
-]
+] if palworld_enabled else []
 docker_vm = [
     # First time running this, you need to set up SSH keys and allow root login. After that, you can change the user.
     ("192.168.50.10", {"ssh_user": "daan", "_sudo_password": str(sudo_password_docker_vm_daan)})
