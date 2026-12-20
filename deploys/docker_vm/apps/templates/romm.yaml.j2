@@ -134,10 +134,11 @@ services:
       homepage.href: https://[[ app.domain ]]
       homepage.weight: 350
       # Widget: platform / ROM counts plus saves and states. Fetched container-direct (like the
-      # vikunja widget) since homepage shares caddy-internal. RomM's
-      # /api/stats needs no authentication, so the widget takes no key.
+      # vikunja widget) since homepage shares caddy-internal. Since RomM
+      # 5.5.0 /api/stats requires auth, hence the client API token (`roms.read` scope).
       homepage.widget.type: romm
       homepage.widget.url: http://romm:8080
+      homepage.widget.key: "[[ romm_api_token_homepage ]]"
     expose:
       - 8080
     restart: unless-stopped

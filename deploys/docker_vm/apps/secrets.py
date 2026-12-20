@@ -174,6 +174,8 @@ romm_igdb_client_id = SecretString("op://Homelab/RomM secrets/IGDB/client id")
 romm_igdb_client_secret = SecretString("op://Homelab/RomM secrets/IGDB/client secret")
 romm_steamgriddb_api_key = SecretString("op://Homelab/RomM secrets/SteamGridDB/api key")
 romm_retroachievements_api_key = SecretString("op://Homelab/RomM secrets/RetroAchievements/api key")
+# Client API token (`roms.read` scope) for the homepage widget; RomM >= 5.5.0 requires auth on /api/stats.
+romm_api_token_homepage = SecretString("op://Homelab/RomM homepage token/credential")
 
 # Homepage's native auth gate (Homepage >= 2.0). The OIDC secret is the plaintext behind the
 # `homepage` client's pbkdf2 hash in deploys/docker_vm/proxies/vars.py. `auth secret` signs and
