@@ -18,6 +18,9 @@ services:
       # The encryption key is NOT set here on purpose -- n8n reads it from the
       # migrated /home/node/.n8n/config so stored credentials stay decryptable.
       WEBHOOK_URL: https://[[ app.domain ]]/
+      # Behind one reverse proxy (the internal Caddy): trust its X-Forwarded-For so
+      # rate limiting sees the real client address instead of Caddy's.
+      N8N_PROXY_HOPS: 1
       # Workflows read per-instance values (e.g. the Pushover user key) via $env so
       # they never land in the workflow JSON exported to git. n8n 2.x blocks $env
       # by default; this is a single-user instance, so allow it.
