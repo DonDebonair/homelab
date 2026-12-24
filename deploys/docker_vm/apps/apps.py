@@ -221,6 +221,13 @@ apps = [
             # so completed books flow straight into BookOrbit's ingest (replacing
             # CWA). Reuses bookorbit's dir; the helper creates it idempotently.
             BindMount(source="bookorbit/ingest", mount_path="/ingest"),
+            # Shared NAS media tree at /data (see ENTERTAINMENT_NFS above), at the
+            # SAME path sabnzbd/qbittorrent use. The download clients report
+            # completed paths as they see them (/data/usenet/complete/...), and
+            # Shelfmark must open that exact path to pick the book up and move it
+            # into /ingest -- so matching mounts means no Remote Path Mapping.
+            # PUID 2000/PGID 100 is covered by the same NAS ACL as sabnzbd.
+            ENTERTAINMENT_NFS,
         ],
     ),
     ComposeApp(
