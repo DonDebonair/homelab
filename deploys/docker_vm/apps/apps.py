@@ -100,7 +100,7 @@ apps = [
         # Stable, not LTS: supported to 2027-01-28, so v18 has to follow. The first
         # release of each year is the LTS; move to that one and stay on it.
         # Majors migrate the database one way: back up /data and the DB first.
-        version="17.0.4",
+        version="17.0.5",
         domain="git.dv.zone",
         volumes=[
             # Git repositories + LFS + gitea/conf/app.ini (SECRET_KEY,
