@@ -74,7 +74,7 @@ apps = [
     ComposeApp(
         name="dozzle",
         image="amir20/dozzle",
-        version="v11.6.4",
+        version="v11.6.7",
         volumes=[
             DOCKER_SOCKET,
             # Required under oidc auth: Dozzle keeps its session-signing secret, each
